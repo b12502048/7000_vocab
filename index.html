@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>字卡打字測驗</title>
-  <!-- LINE 官方 LIFF v2 最新版 CDN -->
+  <title>字卡測驗</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root {
@@ -43,13 +42,31 @@
     header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       border-bottom: 1.5px solid var(--ink);
       padding-bottom: 10px;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; }
     .progress-text { font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .back-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
 
     .progress-bar {
       width: 100%;
@@ -71,389 +88,4 @@
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .prompt {
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .hint-box {
-      font-size: 0.9rem;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 8px 12px;
-      border-radius: 6px;
-      display: none;
-    }
-
-    /* 16px 可避免 iOS LINE 內建瀏覽器點擊輸入框時自動放大畫面 */
-    input[type="text"] {
-      width: 100%;
-      font-size: 16px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      background: #fff;
-      color: var(--ink);
-    }
-    input[type="text"]:focus { border-color: var(--ink); }
-    input[type="text"]:disabled { background: #f2f2f2; color: var(--muted); }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    button {
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 12px 16px;
-      border-radius: 8px;
-      border: 1.5px solid var(--ink);
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    button:active { opacity: 0.75; }
-
-    .btn-primary {
-      flex: 1;
-      background: var(--ink);
-      color: #fff;
-    }
-    .btn-secondary {
-      background: transparent;
-      color: var(--ink);
-    }
-    .btn-accent {
-      width: 100%;
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .feedback {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #b7e1c6; }
-    .feedback.err { background: var(--err-bg); color: var(--err); border: 1px solid #f2c0bc; }
-
-    .summary-score {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .review-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .review-item {
-      font-size: 0.9rem;
-      padding: 10px 12px;
-      background: var(--bg);
-      border-radius: 6px;
-      line-height: 1.45;
-    }
-
-    .status-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <main class="app">
-    <header>
-      <h1>字卡打字測驗</h1>
-      <span class="progress-text" id="progressText">1 / 1</span>
-    </header>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
-    <!-- 作答區 -->
-    <section class="card" id="quizView">
-      <div class="tag" id="cardCategory">VOCABULARY</div>
-      <div class="prompt" id="cardPrompt"></div>
-      <div class="hint-box" id="hintBox"></div>
-
-      <input
-        type="text"
-        id="answerInput"
-        placeholder="輸入答案後按送出..."
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-      />
-
-      <div class="feedback" id="feedbackBox"></div>
-
-      <div class="actions">
-        <button type="button" class="btn-secondary" id="hintBtn">提示</button>
-        <button type="button" class="btn-primary" id="submitBtn">送出答案</button>
-      </div>
-    </section>
-
-    <!-- 結算區 -->
-    <section class="card hidden" id="resultView">
-      <div class="tag">測驗完成</div>
-      <div class="summary-score" id="scoreText">0 / 0</div>
-      <div id="reviewContainer"></div>
-      <button type="button" class="btn-accent" id="sendBtn">將成績傳回 LINE 聊天室</button>
-      <button type="button" class="btn-secondary" id="retryBtn">再測一次</button>
-    </section>
-
-    <p class="status-note" id="liffStatus">正在連線至 LINE...</p>
-  </main>
-
-  <script>
-    // ==========================================
-    // 1. 在這裡填入你的 LIFF ID（完成下方步驟二後貼上）
-    // ==========================================
-    const LIFF_ID = "2013143218-4imcU3PK";
-
-    // ==========================================
-    // 2. 在這裡編輯你的字卡題庫
-    //    answers 可放多個可接受的答案（大小寫不拘）
-    // ==========================================
-    const QUESTIONS = [
-      {
-        category: "英文單字",
-        prompt: "無處不在的（形容詞）",
-        hint: "u 開頭，10 個字母",
-        answers: ["ubiquitous"]
-      },
-      {
-        category: "英文單字",
-        prompt: "緩解、減輕（動詞）",
-        hint: "m 開頭，常搭配 risk 使用",
-        answers: ["mitigate", "alleviate"]
-      },
-      {
-        category: "物理名詞",
-        prompt: "單位時間內所做的功，中文稱為？",
-        hint: "單位是瓦特 (W)",
-        answers: ["功率", "power"]
-      }
-    ];
-
-    // 狀態變數
-    let currentIndex = 0;
-    let answered = false;
-    let results = [];
-    let isLiffReady = false;
-
-    const els = {
-      progressText: document.getElementById("progressText"),
-      progressFill: document.getElementById("progressFill"),
-      quizView: document.getElementById("quizView"),
-      resultView: document.getElementById("resultView"),
-      cardCategory: document.getElementById("cardCategory"),
-      cardPrompt: document.getElementById("cardPrompt"),
-      hintBox: document.getElementById("hintBox"),
-      answerInput: document.getElementById("answerInput"),
-      feedbackBox: document.getElementById("feedbackBox"),
-      hintBtn: document.getElementById("hintBtn"),
-      submitBtn: document.getElementById("submitBtn"),
-      scoreText: document.getElementById("scoreText"),
-      reviewContainer: document.getElementById("reviewContainer"),
-      sendBtn: document.getElementById("sendBtn"),
-      retryBtn: document.getElementById("retryBtn"),
-      liffStatus: document.getElementById("liffStatus")
-    };
-
-    // 初始化 LIFF
-    async function initLiff() {
-      if (!LIFF_ID || LIFF_ID === "2013143218-4imcU3PK") {
-        els.liffStatus.textContent = "本機預覽模式（尚未設定 LIFF_ID）";
-        return;
-      }
-      try {
-        await liff.init({ liffId: LIFF_ID });
-        isLiffReady = true;
-        els.liffStatus.textContent = liff.isInClient()
-          ? "已連線 LINE 聊天室"
-          : "外部瀏覽器模式（完成後無法直接回傳訊息至聊天室）";
-      } catch (err) {
-        els.liffStatus.textContent = "LIFF 初始化失敗：" + err.message;
-      }
-    }
-
-    function normalize(str) {
-      return str.trim().toLowerCase().replace(/\s+/g, " ");
-    }
-
-    function renderQuestion() {
-      const q = QUESTIONS[currentIndex];
-      answered = false;
-
-      els.progressText.textContent = `${currentIndex + 1} / ${QUESTIONS.length}`;
-      els.progressFill.style.width = `${(currentIndex / QUESTIONS.length) * 100}%`;
-      els.cardCategory.textContent = q.category;
-      els.cardPrompt.textContent = q.prompt;
-
-      els.hintBox.textContent = `提示：${q.hint || "無提示"}`;
-      els.hintBox.style.display = "none";
-      els.hintBtn.disabled = false;
-
-      els.answerInput.value = "";
-      els.answerInput.disabled = false;
-      els.feedbackBox.style.display = "none";
-      els.feedbackBox.className = "feedback";
-      els.submitBtn.textContent = "送出答案";
-
-      els.answerInput.focus();
-    }
-
-    function checkAnswer() {
-      const q = QUESTIONS[currentIndex];
-      const rawUserAnswer = els.answerInput.value.trim();
-      if (!rawUserAnswer) {
-        els.answerInput.focus();
-        return;
-      }
-
-      const normalizedInput = normalize(rawUserAnswer);
-      const isCorrect = q.answers.some((ans) => normalize(ans) === normalizedInput);
-
-      answered = true;
-      els.answerInput.disabled = true;
-      els.hintBtn.disabled = true;
-
-      results.push({
-        prompt: q.prompt,
-        userAnswer: rawUserAnswer,
-        correctAnswer: q.answers[0],
-        isCorrect
-      });
-
-      els.feedbackBox.style.display = "block";
-      if (isCorrect) {
-        els.feedbackBox.className = "feedback ok";
-        els.feedbackBox.textContent = `答對了！正解：${q.answers[0]}`;
-      } else {
-        els.feedbackBox.className = "feedback err";
-        els.feedbackBox.textContent = `答錯了。你的答案：${rawUserAnswer} ／ 正解：${q.answers[0]}`;
-      }
-
-      els.submitBtn.textContent =
-        currentIndex === QUESTIONS.length - 1 ? "查看成績" : "下一題";
-    }
-
-    function nextStep() {
-      if (!answered) {
-        checkAnswer();
-        return;
-      }
-      currentIndex++;
-      if (currentIndex < QUESTIONS.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      els.progressFill.style.width = "100%";
-      els.quizView.classList.add("hidden");
-      els.resultView.classList.remove("hidden");
-
-      const correctCount = results.filter((r) => r.isCorrect).length;
-      els.scoreText.textContent = `${correctCount} / ${QUESTIONS.length}`;
-
-      els.reviewContainer.innerHTML = "";
-      const wrongItems = results.filter((r) => !r.isCorrect);
-
-      if (wrongItems.length === 0) {
-        const p = document.createElement("p");
-        p.textContent = "全部答對！";
-        els.reviewContainer.appendChild(p);
-      } else {
-        const ul = document.createElement("ul");
-        ul.className = "review-list";
-        wrongItems.forEach((item) => {
-          const li = document.createElement("li");
-          li.className = "review-item";
-          li.textContent = `題目：${item.prompt} → 正解：${item.correctAnswer}（你寫：${item.userAnswer}）`;
-          ul.appendChild(li);
-        });
-        els.reviewContainer.appendChild(ul);
-      }
-    }
-
-    async function sendResultToChat() {
-      const correctCount = results.filter((r) => r.isCorrect).length;
-      const wrongItems = results.filter((r) => !r.isCorrect);
-
-      let msg = `📝 字卡測驗完成！\n得分：${correctCount} / ${QUESTIONS.length}`;
-      if (wrongItems.length > 0) {
-        msg += "\n\n錯題整理：";
-        wrongItems.forEach((w) => {
-          msg += `\n・${w.prompt} → ${w.correctAnswer}`;
-        });
-      } else {
-        msg += "\n全對！";
-      }
-
-      if (isLiffReady && liff.isInClient()) {
-        try {
-          await liff.sendMessages([{ type: "text", text: msg }]);
-          liff.closeWindow();
-        } catch (err) {
-          alert("傳送失敗（請確認後台 Scopes 已勾選 chat_message.write）：\n" + err.message);
-        }
-      } else {
-        alert("此功能需在 LINE 聊天室中開啟連結才能自動傳送。\n\n預覽回傳內容：\n" + msg);
-      }
-    }
-
-    // 事件監聽
-    els.hintBtn.addEventListener("click", () => {
-      els.hintBox.style.display = "block";
-    });
-
-    els.submitBtn.addEventListener("click", nextStep);
-
-    els.answerInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.isComposing) {
-        e.preventDefault();
-        nextStep();
-      }
-    });
-
-    els.sendBtn.addEventListener("click", sendResultToChat);
-
-    els.retryBtn.addEventListener("click", () => {
-      currentIndex = 0;
-      results = [];
-      els.resultView.classList.add("hidden");
-      els.quizView.classList.remove("hidden");
-      renderQuestion();
-    });
-
-    // 啟動
-    renderQuestion();
-    initLiff();
-  </script>
-</body>
-</html>
+      gap:
