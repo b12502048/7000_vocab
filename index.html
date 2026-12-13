@@ -281,6 +281,25 @@
       letter-spacing: -0.02em;
     }
 
+    /* 結算隨機獎勵圖片區塊 */
+    .reward-box {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .reward-img {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+    }
+
     .review-list {
       list-style: none;
       display: flex;
@@ -363,6 +382,12 @@
     <section class="card hidden" id="resultView">
       <div class="tag" id="resultDeckName">測驗完成</div>
       <div class="summary-score" id="scoreText">0 / 0</div>
+
+      <!-- 隨機獎勵圖片 -->
+      <div class="reward-box hidden" id="rewardBox">
+        <img class="reward-img" id="rewardImg" alt="測驗完成圖片" />
+      </div>
+
       <div id="reviewContainer"></div>
       <button type="button" class="btn-accent" id="sendBtn">將成績傳回 LINE 聊天室</button>
       <div class="actions">
@@ -382,7 +407,6 @@
 
     // ==========================================
     // 2. Google 試算表分頁設定
-    //    欄位順序：A=分類（可留空）｜B=題目｜C=提示（可留空）｜D=答案｜E=選項（選擇題留空則自動 4 選 1）
     // ==========================================
     const SHEETS = [
       {
@@ -398,13 +422,25 @@
     ];
 
     // ==========================================
-    // 3. 出題設定（可依需求微調）
+    // 3. 出題設定
     // ==========================================
     const SHUFFLE = true;            // true = 每次隨機抽題
-    const QUESTIONS_PER_ROUND = 10;  // 每次抽考幾題（改成 0 代表全部考完）
-    const AUTO_CHOICE_COUNT = 4;     // 7000單選擇自動產生的選項數
+    const QUESTIONS_PER_ROUND = 10;  // 每次抽考幾題（0 = 全部考完）
+    const AUTO_CHOICE_COUNT = 4;     // 選擇題自動產生的選項數
+
+    // ==========================================
+    // 4. 結算隨機圖片圖庫設定
+    //    會自動讀取 GitHub 專案裡 images 資料夾內的所有圖片
+    // ==========================================
+    const GITHUB_OWNER = "b12502048";
+    const GITHUB_REPO = "7000_vocab";
+    const IMAGE_FOLDER = "images";
+
+    // （選填）如果不想用自動讀取，也可手動填寫圖片路徑或外部圖片網址
+    const MANUAL_REWARD_IMAGES = [];
 
     let loadedDecks = [];
+    let rewardImages = [];
     let activeDeckName = "";
     let activePool = [];
     let currentRound = [];
@@ -435,6 +471,8 @@
       submitBtn: document.getElementById("submitBtn"),
       resultDeckName: document.getElementById("resultDeckName"),
       scoreText: document.getElementById("scoreText"),
+      rewardBox: document.getElementById("rewardBox"),
+      rewardImg: document.getElementById("rewardImg"),
       reviewContainer: document.getElementById("reviewContainer"),
       sendBtn: document.getElementById("sendBtn"),
       retryBtn: document.getElementById("retryBtn"),
@@ -564,6 +602,49 @@
       if (loadedDecks.length === 0) {
         throw new Error("目前試算表裡還沒有有效題目，請確認第 2 列起的 B 欄（題目）與 D 欄（答案）皆有填寫。");
       }
+    }
+
+    // 自動讀取 GitHub images 資料夾中的圖片清單
+    async function loadRewardImages() {
+      if (MANUAL_REWARD_IMAGES.length > 0) {
+        rewardImages = [...MANUAL_REWARD_IMAGES];
+        return;
+      }
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${IMAGE_FOLDER}`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!Array.isArray(files)) return;
+
+        const imgExt = /\.(jpe?g|png|gif|webp|avif)$/i;
+        rewardImages = files
+          .filter((f) => f.type === "file" && imgExt.test(f.name))
+          .map((f) => `./${IMAGE_FOLDER}/${encodeURIComponent(f.name)}`);
+      } catch (err) {
+        // 尚無圖片資料夾或網路異常時靜默略過，不影響測驗
+      }
+    }
+
+    // 隨機抽一張圖，並避開與上次重複
+    function pickRandomRewardImage() {
+      if (rewardImages.length === 0) return null;
+      if (rewardImages.length === 1) return rewardImages[0];
+
+      let lastUrl = "";
+      try {
+        lastUrl = localStorage.getItem("lastRewardImage") || "";
+      } catch (_) {}
+
+      const candidates = rewardImages.filter((url) => url !== lastUrl);
+      const pool = candidates.length > 0 ? candidates : rewardImages;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      try {
+        localStorage.setItem("lastRewardImage", chosen);
+      } catch (_) {}
+
+      return chosen;
     }
 
     function typeLabel(type) {
@@ -871,6 +952,16 @@
       const correctCount = results.filter((r) => r.isCorrect).length;
       els.scoreText.textContent = `${correctCount} / ${currentRound.length}`;
 
+      // 顯示隨機獎勵圖片
+      const imgUrl = pickRandomRewardImage();
+      if (imgUrl) {
+        els.rewardImg.onerror = () => els.rewardBox.classList.add("hidden");
+        els.rewardImg.src = imgUrl;
+        els.rewardBox.classList.remove("hidden");
+      } else {
+        els.rewardBox.classList.add("hidden");
+      }
+
       els.reviewContainer.innerHTML = "";
       const wrongItems = results.filter((r) => !r.isCorrect);
 
@@ -943,7 +1034,7 @@
 
     (async function boot() {
       try {
-        await loadAllSheets();
+        await Promise.all([loadAllSheets(), loadRewardImages()]);
         if (loadedDecks.length === 1) {
           startDeck(loadedDecks[0].name, loadedDecks[0].questions);
         } else {
