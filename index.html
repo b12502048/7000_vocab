@@ -88,4 +88,872 @@
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      gap:
+      gap: 16px;
+    }
+
+    .menu-intro {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .deck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deck-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .deck-btn:hover { border-color: var(--ink); background: #faf9f6; }
+    .deck-btn.mix-btn {
+      border-color: var(--ink);
+      background: var(--bg);
+    }
+
+    .deck-title { font-size: 1.05rem; font-weight: 700; }
+    .deck-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .deck-arrow { font-size: 1.1rem; font-weight: 700; color: var(--muted); }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mode-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .prompt {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .hint-box {
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+    }
+    input[type="text"]:focus { border-color: var(--ink); }
+    input[type="text"]:disabled { background: #f2f2f2; color: var(--muted); }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--ink); background: #faf9f6; }
+    .choice-btn:disabled { cursor: default; opacity: 0.55; }
+
+    .choice-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-btn.is-correct,
+    .choice-btn.is-correct:disabled {
+      opacity: 1;
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .choice-btn.is-correct .choice-key { background: var(--ok); color: #fff; }
+
+    .choice-btn.is-wrong,
+    .choice-btn.is-wrong:disabled {
+      opacity: 1;
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+    .choice-btn.is-wrong .choice-key { background: var(--err); color: #fff; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button.btn-primary,
+    button.btn-secondary,
+    button.btn-accent {
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.75; }
+    button.btn-primary:disabled,
+    button.btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { flex: 1; background: var(--ink); color: #fff; }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-accent {
+      width: 100%;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #b7e1c6; }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 1px solid #f2c0bc; }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .review-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .review-item {
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-left">
+        <button type="button" class="back-btn hidden" id="backBtn">← 選單</button>
+        <h1 id="headerTitle">字卡測驗</h1>
+      </div>
+      <span class="progress-text" id="progressText"></span>
+    </header>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- 載入中 -->
+    <section class="card" id="loadingView">
+      <div class="tag">LOADING</div>
+      <div class="prompt" id="loadingText">正在載入 Google 試算表題庫...</div>
+    </section>
+
+    <!-- 工作表選單畫面 -->
+    <section class="card hidden" id="menuView">
+      <div class="tag">SELECT DECK</div>
+      <div class="prompt">選擇測驗題庫</div>
+      <p class="menu-intro">點選下方任一題庫開始測驗，或選擇全部混考。</p>
+      <div class="deck-list" id="deckList"></div>
+    </section>
+
+    <!-- 作答區 -->
+    <section class="card hidden" id="quizView">
+      <div class="card-meta">
+        <div class="tag" id="cardCategory">VOCABULARY</div>
+        <span class="mode-badge" id="modeBadge">打字題</span>
+      </div>
+      <div class="prompt" id="cardPrompt"></div>
+      <div class="hint-box" id="hintBox"></div>
+
+      <input
+        type="text"
+        id="answerInput"
+        placeholder="輸入答案後按送出..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+
+      <div class="choices hidden" id="choicesContainer"></div>
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="hintBtn">提示</button>
+        <button type="button" class="btn-primary" id="submitBtn">送出答案</button>
+      </div>
+    </section>
+
+    <!-- 結算區 -->
+    <section class="card hidden" id="resultView">
+      <div class="tag" id="resultDeckName">測驗完成</div>
+      <div class="summary-score" id="scoreText">0 / 0</div>
+      <div id="reviewContainer"></div>
+      <button type="button" class="btn-accent" id="sendBtn">將成績傳回 LINE 聊天室</button>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="menuBtn">換其他題庫</button>
+        <button type="button" class="btn-primary" id="retryBtn">再測一輪</button>
+      </div>
+    </section>
+
+    <p class="status-note" id="liffStatus">正在連線至 LINE...</p>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. LIFF ID
+    // ==========================================
+    const LIFF_ID = "2013143218-4imcU3PK";
+
+    // ==========================================
+    // 2. Google 試算表分頁設定
+    //    欄位順序：A=分類（可留空）｜B=題目｜C=提示（可留空）｜D=答案｜E=選項（選擇題留空則自動 4 選 1）
+    // ==========================================
+    const SHEETS = [
+      {
+        name: "課文單字填空",
+        type: "typing",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSJ5qDHp9AuIurNy85sa_maFLT-TB7FqeFwcuF7JFsJki8CezNSQX6_BPvxlGXVrQTEWEtp7ld1bVas/pub?gid=0&single=true&output=csv"
+      },
+      {
+        name: "7000單選擇",
+        type: "mcq",
+        csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSJ5qDHp9AuIurNy85sa_maFLT-TB7FqeFwcuF7JFsJki8CezNSQX6_BPvxlGXVrQTEWEtp7ld1bVas/pub?gid=1841066338&single=true&output=csv"
+      }
+    ];
+
+    // ==========================================
+    // 3. 出題設定（可依需求微調）
+    // ==========================================
+    const SHUFFLE = true;            // true = 每次隨機抽題
+    const QUESTIONS_PER_ROUND = 10;  // 每次抽考幾題（改成 0 代表全部考完）
+    const AUTO_CHOICE_COUNT = 4;     // 7000單選擇自動產生的選項數
+
+    let loadedDecks = [];
+    let activeDeckName = "";
+    let activePool = [];
+    let currentRound = [];
+    let currentIndex = 0;
+    let answered = false;
+    let results = [];
+    let isLiffReady = false;
+
+    const els = {
+      backBtn: document.getElementById("backBtn"),
+      headerTitle: document.getElementById("headerTitle"),
+      progressText: document.getElementById("progressText"),
+      progressFill: document.getElementById("progressFill"),
+      loadingView: document.getElementById("loadingView"),
+      loadingText: document.getElementById("loadingText"),
+      menuView: document.getElementById("menuView"),
+      deckList: document.getElementById("deckList"),
+      quizView: document.getElementById("quizView"),
+      resultView: document.getElementById("resultView"),
+      cardCategory: document.getElementById("cardCategory"),
+      modeBadge: document.getElementById("modeBadge"),
+      cardPrompt: document.getElementById("cardPrompt"),
+      hintBox: document.getElementById("hintBox"),
+      answerInput: document.getElementById("answerInput"),
+      choicesContainer: document.getElementById("choicesContainer"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      hintBtn: document.getElementById("hintBtn"),
+      submitBtn: document.getElementById("submitBtn"),
+      resultDeckName: document.getElementById("resultDeckName"),
+      scoreText: document.getElementById("scoreText"),
+      reviewContainer: document.getElementById("reviewContainer"),
+      sendBtn: document.getElementById("sendBtn"),
+      retryBtn: document.getElementById("retryBtn"),
+      menuBtn: document.getElementById("menuBtn"),
+      liffStatus: document.getElementById("liffStatus")
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalize(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function parseCSV(text) {
+      const cleanText = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function parseSheetRows(rows, sheetType, sheetIndex, fallbackCategory) {
+      return rows
+        .slice(1)
+        .map((cols) => {
+          const category = (cols[0] || "").trim() || fallbackCategory;
+          const prompt = (cols[1] || "").trim();
+          const hint = (cols[2] || "").trim();
+          const rawAns = (cols[3] || "").trim();
+          const rawOpt = (cols[4] || "").trim();
+
+          const answers = rawAns
+            .split("/")
+            .map((a) => a.trim())
+            .filter(Boolean);
+
+          let mode = "typing";
+          let customOptions = [];
+
+          if (sheetType === "typing") {
+            mode = "typing";
+          } else if (sheetType === "mcq") {
+            if (rawOpt && rawOpt.toLowerCase() !== "auto" && rawOpt !== "自動") {
+              mode = "mcq_custom";
+              customOptions = rawOpt.split("/").map((o) => o.trim()).filter(Boolean);
+            } else {
+              mode = "mcq_auto";
+            }
+          } else {
+            if (rawOpt) {
+              if (rawOpt.toLowerCase() === "auto" || rawOpt === "自動") {
+                mode = "mcq_auto";
+              } else {
+                mode = "mcq_custom";
+                customOptions = rawOpt.split("/").map((o) => o.trim()).filter(Boolean);
+              }
+            }
+          }
+
+          return { sheetIndex, category, prompt, hint, answers, mode, customOptions };
+        })
+        .filter((q) => q.prompt && q.answers.length > 0);
+    }
+
+    async function loadAllSheets() {
+      const resultsArr = await Promise.all(
+        SHEETS.map(async (sheet, idx) => {
+          const sep = sheet.csvUrl.includes("?") ? "&" : "?";
+          const res = await fetch(`${sheet.csvUrl}${sep}_t=${Date.now()}`);
+          if (!res.ok) throw new Error(`「${sheet.name}」讀取失敗 (HTTP ${res.status})`);
+          const csvText = await res.text();
+          const rows = parseCSV(csvText);
+          const questions = parseSheetRows(rows, sheet.type, idx, sheet.name);
+          return { name: sheet.name, type: sheet.type, questions };
+        })
+      );
+
+      loadedDecks = resultsArr.filter((d) => d.questions.length > 0);
+      if (loadedDecks.length === 0) {
+        throw new Error("目前試算表裡還沒有有效題目，請確認第 2 列起的 B 欄（題目）與 D 欄（答案）皆有填寫。");
+      }
+    }
+
+    function typeLabel(type) {
+      if (type === "typing") return "打字題";
+      if (type === "mcq") return "選擇題";
+      return "混合題型";
+    }
+
+    function showMenu() {
+      els.loadingView.classList.add("hidden");
+      els.quizView.classList.add("hidden");
+      els.resultView.classList.add("hidden");
+      els.menuView.classList.remove("hidden");
+
+      els.backBtn.classList.add("hidden");
+      els.headerTitle.textContent = "字卡測驗";
+      els.progressText.textContent = "";
+      els.progressFill.style.width = "0%";
+
+      els.deckList.innerHTML = "";
+
+      loadedDecks.forEach((deck) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "deck-btn";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "deck-title";
+        title.textContent = deck.name;
+
+        const sub = document.createElement("div");
+        sub.className = "deck-sub";
+        sub.textContent = `${typeLabel(deck.type)} ・ 共 ${deck.questions.length} 題`;
+
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const arrow = document.createElement("span");
+        arrow.className = "deck-arrow";
+        arrow.textContent = "→";
+
+        btn.appendChild(info);
+        btn.appendChild(arrow);
+        btn.addEventListener("click", () => startDeck(deck.name, deck.questions));
+        els.deckList.appendChild(btn);
+      });
+
+      if (loadedDecks.length >= 2) {
+        const allQ = loadedDecks.flatMap((d) => d.questions);
+        const mixBtn = document.createElement("button");
+        mixBtn.type = "button";
+        mixBtn.className = "deck-btn mix-btn";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "deck-title";
+        title.textContent = "全部題庫混考";
+
+        const sub = document.createElement("div");
+        sub.className = "deck-sub";
+        sub.textContent = `包含全部 ${loadedDecks.length} 個題庫 ・ 共 ${allQ.length} 題`;
+
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const arrow = document.createElement("span");
+        arrow.className = "deck-arrow";
+        arrow.textContent = "→";
+
+        mixBtn.appendChild(info);
+        mixBtn.appendChild(arrow);
+        mixBtn.addEventListener("click", () => startDeck("全部題庫混考", allQ));
+        els.deckList.appendChild(mixBtn);
+      }
+    }
+
+    function startDeck(name, pool) {
+      activeDeckName = name;
+      activePool = pool;
+      startNewRound();
+    }
+
+    function pickRoundQuestions() {
+      const pool = SHUFFLE ? shuffleArray(activePool) : [...activePool];
+      if (QUESTIONS_PER_ROUND > 0 && pool.length > QUESTIONS_PER_ROUND) {
+        return pool.slice(0, QUESTIONS_PER_ROUND);
+      }
+      return pool;
+    }
+
+    function startNewRound() {
+      currentRound = pickRoundQuestions();
+      currentIndex = 0;
+      results = [];
+
+      els.loadingView.classList.add("hidden");
+      els.menuView.classList.add("hidden");
+      els.resultView.classList.add("hidden");
+      els.quizView.classList.remove("hidden");
+
+      els.backBtn.classList.toggle("hidden", loadedDecks.length < 2);
+      els.headerTitle.textContent = activeDeckName;
+      renderQuestion();
+    }
+
+    function buildChoices(q) {
+      const correct = q.answers[0];
+      const normalizedAnswers = new Set(q.answers.map(normalize));
+      const uniqueList = [];
+      const seen = new Set();
+
+      const addUnique = (text) => {
+        const norm = normalize(text);
+        if (text && !seen.has(norm)) {
+          seen.add(norm);
+          uniqueList.push(text);
+        }
+      };
+
+      if (q.mode === "mcq_auto") {
+        addUnique(correct);
+
+        const sameSheetQuestions =
+          loadedDecks.find((d) => d.questions.includes(q))?.questions || activePool;
+        const fillFromPool = (source) => {
+          const candidates = [];
+          for (const other of source) {
+            const cand = other.answers[0];
+            const norm = normalize(cand);
+            if (cand && !normalizedAnswers.has(norm) && !seen.has(norm)) {
+              candidates.push(cand);
+            }
+          }
+          for (const d of shuffleArray(candidates)) {
+            if (uniqueList.length >= AUTO_CHOICE_COUNT) break;
+            addUnique(d);
+          }
+        };
+
+        fillFromPool(sameSheetQuestions);
+        if (uniqueList.length < AUTO_CHOICE_COUNT) {
+          fillFromPool(loadedDecks.flatMap((d) => d.questions));
+        }
+      } else {
+        q.customOptions.forEach(addUnique);
+        const hasCorrect = uniqueList.some((opt) => normalizedAnswers.has(normalize(opt)));
+        if (!hasCorrect) addUnique(correct);
+      }
+
+      return shuffleArray(uniqueList);
+    }
+
+    async function initLiff() {
+      const totalCount = loadedDecks.reduce((sum, d) => sum + d.questions.length, 0);
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        isLiffReady = true;
+        els.liffStatus.textContent = liff.isInClient()
+          ? `已連線 LINE 聊天室（共 ${loadedDecks.length} 個題庫，${totalCount} 題）`
+          : `外部瀏覽器模式（共 ${loadedDecks.length} 個題庫，${totalCount} 題）`;
+      } catch (err) {
+        els.liffStatus.textContent = "LIFF 初始化失敗：" + err.message;
+      }
+    }
+
+    function renderQuestion() {
+      const q = currentRound[currentIndex];
+      answered = false;
+
+      els.progressText.textContent = `${currentIndex + 1} / ${currentRound.length}`;
+      els.progressFill.style.width = `${(currentIndex / currentRound.length) * 100}%`;
+      els.cardCategory.textContent = q.category;
+      els.cardPrompt.textContent = q.prompt;
+
+      els.hintBox.textContent = q.hint ? `提示：${q.hint}` : "這題沒有提示";
+      els.hintBox.style.display = "none";
+      els.hintBtn.disabled = !q.hint;
+
+      els.feedbackBox.style.display = "none";
+      els.feedbackBox.className = "feedback";
+
+      const isTyping = q.mode === "typing";
+      els.modeBadge.textContent = isTyping ? "打字題" : "選擇題";
+
+      if (isTyping) {
+        els.answerInput.classList.remove("hidden");
+        els.choicesContainer.classList.add("hidden");
+        els.answerInput.value = "";
+        els.answerInput.disabled = false;
+        els.submitBtn.classList.remove("hidden");
+        els.submitBtn.textContent = "送出答案";
+        els.answerInput.focus();
+      } else {
+        els.answerInput.classList.add("hidden");
+        els.choicesContainer.classList.remove("hidden");
+        els.submitBtn.classList.add("hidden");
+
+        const choices = buildChoices(q);
+        const labels = ["A", "B", "C", "D", "E", "F"];
+        els.choicesContainer.innerHTML = "";
+
+        choices.forEach((choiceText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.dataset.value = choiceText;
+
+          const keySpan = document.createElement("span");
+          keySpan.className = "choice-key";
+          keySpan.textContent = labels[idx] || String(idx + 1);
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = choiceText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          btn.addEventListener("click", () => handleChoiceClick(choiceText, btn));
+          els.choicesContainer.appendChild(btn);
+        });
+      }
+    }
+
+    function recordAndShowFeedback(q, rawUserAnswer, isCorrect) {
+      answered = true;
+      els.hintBtn.disabled = true;
+
+      results.push({
+        prompt: q.prompt,
+        userAnswer: rawUserAnswer,
+        correctAnswer: q.answers[0],
+        isCorrect
+      });
+
+      els.feedbackBox.style.display = "block";
+      if (isCorrect) {
+        els.feedbackBox.className = "feedback ok";
+        els.feedbackBox.textContent = `答對了！正解：${q.answers[0]}`;
+      } else {
+        els.feedbackBox.className = "feedback err";
+        els.feedbackBox.textContent = `答錯了。你的答案：${rawUserAnswer} ／ 正解：${q.answers[0]}`;
+      }
+
+      els.submitBtn.classList.remove("hidden");
+      els.submitBtn.textContent =
+        currentIndex === currentRound.length - 1 ? "查看成績" : "下一題";
+    }
+
+    function handleChoiceClick(chosenText, clickedBtn) {
+      if (answered) return;
+      const q = currentRound[currentIndex];
+      const normalizedAnswers = new Set(q.answers.map(normalize));
+      const isCorrect = normalizedAnswers.has(normalize(chosenText));
+
+      const allBtns = els.choicesContainer.querySelectorAll(".choice-btn");
+      allBtns.forEach((btn) => {
+        btn.disabled = true;
+        if (normalizedAnswers.has(normalize(btn.dataset.value))) {
+          btn.classList.add("is-correct");
+        }
+      });
+
+      if (!isCorrect) {
+        clickedBtn.classList.add("is-wrong");
+      }
+
+      recordAndShowFeedback(q, chosenText, isCorrect);
+    }
+
+    function checkTypingAnswer() {
+      const q = currentRound[currentIndex];
+      const rawUserAnswer = els.answerInput.value.trim();
+      if (!rawUserAnswer) {
+        els.answerInput.focus();
+        return;
+      }
+
+      const normalizedInput = normalize(rawUserAnswer);
+      const isCorrect = q.answers.some((ans) => normalize(ans) === normalizedInput);
+      els.answerInput.disabled = true;
+
+      recordAndShowFeedback(q, rawUserAnswer, isCorrect);
+    }
+
+    function nextStep() {
+      const q = currentRound[currentIndex];
+      if (!answered) {
+        if (q.mode === "typing") checkTypingAnswer();
+        return;
+      }
+      currentIndex++;
+      if (currentIndex < currentRound.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      els.progressFill.style.width = "100%";
+      els.quizView.classList.add("hidden");
+      els.resultView.classList.remove("hidden");
+      els.resultDeckName.textContent = `${activeDeckName} ・ 測驗完成`;
+
+      const correctCount = results.filter((r) => r.isCorrect).length;
+      els.scoreText.textContent = `${correctCount} / ${currentRound.length}`;
+
+      els.reviewContainer.innerHTML = "";
+      const wrongItems = results.filter((r) => !r.isCorrect);
+
+      if (wrongItems.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "全部答對！";
+        els.reviewContainer.appendChild(p);
+      } else {
+        const ul = document.createElement("ul");
+        ul.className = "review-list";
+        wrongItems.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "review-item";
+          li.textContent = `題目：${item.prompt} → 正解：${item.correctAnswer}（你答：${item.userAnswer}）`;
+          ul.appendChild(li);
+        });
+        els.reviewContainer.appendChild(ul);
+      }
+    }
+
+    async function sendResultToChat() {
+      const correctCount = results.filter((r) => r.isCorrect).length;
+      const wrongItems = results.filter((r) => !r.isCorrect);
+
+      let msg = `📝【${activeDeckName}】測驗完成！\n得分：${correctCount} / ${currentRound.length}`;
+      if (wrongItems.length > 0) {
+        msg += "\n\n錯題整理：";
+        wrongItems.forEach((w) => {
+          msg += `\n・${w.prompt} → ${w.correctAnswer}`;
+        });
+      } else {
+        msg += "\n全對！";
+      }
+
+      if (isLiffReady && liff.isInClient()) {
+        try {
+          await liff.sendMessages([{ type: "text", text: msg }]);
+          liff.closeWindow();
+        } catch (err) {
+          alert("傳送失敗（請確認後台 Scopes 已勾選 chat_message.write）：\n" + err.message);
+        }
+      } else {
+        alert("此功能需在 LINE 聊天室中開啟連結才能自動傳送。\n\n預覽回傳內容：\n" + msg);
+      }
+    }
+
+    els.backBtn.addEventListener("click", showMenu);
+    els.menuBtn.addEventListener("click", showMenu);
+    els.hintBtn.addEventListener("click", () => {
+      els.hintBox.style.display = "block";
+    });
+    els.submitBtn.addEventListener("click", nextStep);
+    els.answerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        nextStep();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing && !els.quizView.classList.contains("hidden")) {
+        const q = currentRound[currentIndex];
+        if (q && q.mode !== "typing" && answered) {
+          e.preventDefault();
+          nextStep();
+        }
+      }
+    });
+    els.sendBtn.addEventListener("click", sendResultToChat);
+    els.retryBtn.addEventListener("click", startNewRound);
+
+    (async function boot() {
+      try {
+        await loadAllSheets();
+        if (loadedDecks.length === 1) {
+          startDeck(loadedDecks[0].name, loadedDecks[0].questions);
+        } else {
+          showMenu();
+        }
+      } catch (err) {
+        els.loadingText.textContent = "載入題庫失敗：" + err.message;
+      }
+      await initLiff();
+    })();
+  </script>
+</body>
+</html>
